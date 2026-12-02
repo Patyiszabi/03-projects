@@ -19,8 +19,9 @@ defineProps({
 <style scoped>
 .guitar-list {
   list-style: none;
+  margin: 0;
   padding: 0;
   display: grid;
-  gap: 1rem;
+  gap: 2rem;
 }
 </style>

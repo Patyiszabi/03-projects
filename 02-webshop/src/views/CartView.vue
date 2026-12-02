@@ -1,10 +1,9 @@
 <script setup>
 import { RouterLink } from 'vue-router'
 import { useCartStore } from '../store/cart.js'
+import { formatPrice } from '../utils/formatPrice.js'
 
 const { items, itemCount, totalPrice, setQuantity, removeFromCart, clearCart } = useCartStore()
-
-const formatPrice = (value) => `$${value.toLocaleString('en-US')}`
 </script>
 
 <template>

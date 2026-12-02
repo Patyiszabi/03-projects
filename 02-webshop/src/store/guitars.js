@@ -12,11 +12,10 @@ export function useGuitarStore(){
                 throw new Error('Failed to fetch guitars');
              }
              guitars.value = await response.json();
-             toast.success('Guitars fetched successfully');
         }
         catch(error){
             toast.error(error.message);
         }
     }
     return {guitars, fetchGuitars};
-}  
+}

@@ -5,21 +5,28 @@ defineProps({
         required: true
     }
 })
+
+const baseUrl = import.meta.env.BASE_URL
 </script>
 
 <template>
-    <img :src="`guitars/${title}.jpg`" :alt="title" class="guitar-image" />
+    <img :src="`${baseUrl}guitars/${encodeURIComponent(title)}.jpg`" :alt="title" class="guitar-image" />
 </template>
 
 
 <style scoped>
 .guitar-image {
-    width: 15%;
+    width: 100%;
     display: block;
-    margin: 0 auto;
-    text-align: center;
-    height: auto;
-    border-radius: 8px;
+    height: 254px;
+    object-fit: contain;
+    object-position: center top;
+}
+
+@media (max-width: 600px) {
+    .guitar-image {
+        height: 180px;
+    }
 }
 </style>
 
