@@ -24,28 +24,30 @@ const totalPrice = computed(() => items.value.reduce((sum, item) => sum + item.p
 const toast = useToast();
 
 export function useCartStore() {
-    function addToCart(guitar) {
+    function addToCart(guitar, quantity = 1) {
         if (guitar.stock <= 0) {
             toast.error(`${guitar.title} is out of stock`);
             return;
         }
+        const qty = Math.max(1, Math.floor(Number(quantity)) || 1);
         const existing = items.value.find((item) => item.id === guitar.id);
+        const current = existing ? existing.quantity : 0;
+        if (current + qty > guitar.stock) {
+            toast.warning(`Only ${guitar.stock} in stock`);
+            return;
+        }
         if (existing) {
-            if (existing.quantity >= guitar.stock) {
-                toast.warning(`Only ${guitar.stock} in stock`);
-                return;
-            }
-            existing.quantity++;
+            existing.quantity += qty;
         } else {
             items.value.push({
                 id: guitar.id,
                 title: guitar.title,
                 price: guitar.price,
                 stock: guitar.stock,
-                quantity: 1,
+                quantity: qty,
             });
         }
-        toast.success(`${guitar.title} added to cart`);
+        toast.success(`${qty} × ${guitar.title} added to cart`);
     }
 
     function setQuantity(id, quantity) {

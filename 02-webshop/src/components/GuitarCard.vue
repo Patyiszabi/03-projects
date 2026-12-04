@@ -1,4 +1,5 @@
 <script setup>
+import AddToCart from './AddToCart.vue'
 import GuitarDescr from './GuitarDescr.vue'
 import GuitarImage from './GuitarImage.vue'
 import GuitarPrice from './GuitarPrice.vue'
@@ -24,15 +25,13 @@ defineEmits(['add-to-cart'])
       <GuitarPrice :price="guitar.price" />
       <GuitarStock :stock="guitar.stock" />
     </div>
-    <button
+    <AddToCart
       v-if="guitar.stock > 0"
-      type="button"
       class="add-to-cart"
-      :aria-label="`Add to cart: ${guitar.title}`"
-      @click="$emit('add-to-cart', guitar)"
-    >
-      Add to cart
-    </button>
+      :stock="guitar.stock"
+      :title="guitar.title"
+      @add-to-cart="(quantity) => $emit('add-to-cart', guitar, quantity)"
+    />
   </article>
 </template>
 
@@ -65,17 +64,6 @@ defineEmits(['add-to-cart'])
   grid-column: 2;
   justify-self: end;
   margin-top: 0.5rem;
-  border: 1px solid #d5ded8;
-  border-radius: 4px;
-  background: #fff;
-  color: #155d36;
-  padding: 0.375rem 0.75rem;
-  font: inherit;
-  cursor: pointer;
-}
-
-.add-to-cart:hover {
-  background: #eef6f0;
 }
 
 @media (max-width: 600px) {
