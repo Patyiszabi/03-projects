@@ -1,22 +1,14 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
+import CartView from '../views/CartView.vue'
+import AboutView from '../views/AboutView.vue'
 
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  history: createWebHistory(),
   routes: [
-    { path: '/', name: 'home', component: HomeView, meta: { title: 'Home' } },
-    {
-      path: '/about',
-      name: 'about',
-      component: () => import('../views/AboutView.vue'),
-      meta: { title: 'About' },
-    },
-    {
-      path: '/cart',
-      name: 'cart',
-      component: () => import('../views/CartView.vue'),
-      meta: { title: 'Cart' },
-    },
+    { path: '/', component: HomeView },
+    { path: '/cart', component: CartView },
+    { path: '/about', component: AboutView },
   ],
 })
 

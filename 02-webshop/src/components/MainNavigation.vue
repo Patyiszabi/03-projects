@@ -1,16 +1,13 @@
 <script setup>
-import { RouterLink } from 'vue-router'
 import { useCartStore } from '../store/cart.js'
 
 const { itemCount } = useCartStore()
 </script>
 
 <template>
-  <nav class="main-navigation" aria-label="Main navigation">
+  <nav class="main-navigation">
     <RouterLink to="/">Guitars</RouterLink>
-    <RouterLink to="/cart">
-      Cart<span v-if="itemCount"> ({{ itemCount }})</span>
-    </RouterLink>
+    <RouterLink to="/cart">Cart ({{ itemCount }})</RouterLink>
   </nav>
 </template>
 

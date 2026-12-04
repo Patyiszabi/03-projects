@@ -1,16 +1,13 @@
 <script setup>
 defineProps({
-  stock: {
-    type: Number,
-    required: true,
-  },
+  stock: Number,
 })
 </script>
 
 <template>
-  <p v-if="stock <= 0" class="stock out-of-stock">Out of stock</p>
-  <p v-else-if="stock <= 2" class="stock low-stock">Last chance, only {{ stock }} left</p>
-  <p v-else class="stock in-stock">In stock</p>
+  <p v-if="stock === 0" class="stock red">Out of stock</p>
+  <p v-else-if="stock <= 2" class="stock orange">Last chance, only {{ stock }} left</p>
+  <p v-else class="stock green">In stock</p>
 </template>
 
 <style scoped>
@@ -19,15 +16,15 @@ defineProps({
   font-weight: 700;
 }
 
-.out-of-stock {
+.red {
   color: #c00;
 }
 
-.low-stock {
+.orange {
   color: #996500;
 }
 
-.in-stock {
+.green {
   color: #087c0b;
 }
 </style>

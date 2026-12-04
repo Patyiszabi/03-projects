@@ -5,23 +5,25 @@ import GuitarImage from './GuitarImage.vue'
 import GuitarPrice from './GuitarPrice.vue'
 import GuitarStock from './GuitarStock.vue'
 import GuitarTitle from './GuitarTitle.vue'
+import { useCartStore } from '../store/cart.js'
 
-defineProps({
-  guitar: {
-    type: Object,
-    required: true,
-  },
+const props = defineProps({
+  guitar: Object,
 })
 
-defineEmits(['add-to-cart'])
+const { addToCart } = useCartStore()
+
+function onAddToCart(quantity) {
+  addToCart(props.guitar, quantity)
+}
 </script>
 
 <template>
   <article class="guitar-card">
     <GuitarImage :title="guitar.title" class="guitar-photo" />
     <div>
-      <GuitarTitle :title="guitar.title" class="guitar-title" />
-      <GuitarDescr :description="guitar.description" class="guitar-description" />
+      <GuitarTitle :title="guitar.title" />
+      <GuitarDescr :description="guitar.description" />
       <GuitarPrice :price="guitar.price" />
       <GuitarStock :stock="guitar.stock" />
     </div>
@@ -29,8 +31,7 @@ defineEmits(['add-to-cart'])
       v-if="guitar.stock > 0"
       class="add-to-cart"
       :stock="guitar.stock"
-      :title="guitar.title"
-      @add-to-cart="(quantity) => $emit('add-to-cart', guitar, quantity)"
+      @add-to-cart="onAddToCart"
     />
   </article>
 </template>
@@ -38,10 +39,8 @@ defineEmits(['add-to-cart'])
 <style scoped>
 .guitar-card {
   display: grid;
-  grid-template-columns: 84px minmax(0, 1fr);
-  grid-template-rows: 1fr auto;
+  grid-template-columns: 84px 1fr;
   column-gap: 44px;
-  align-items: start;
   padding: 1rem;
   background: #fff;
   box-shadow: 2px 2px 9px rgb(0 0 0 / 14%);
@@ -49,15 +48,6 @@ defineEmits(['add-to-cart'])
 
 .guitar-photo {
   grid-row: span 2;
-}
-
-.guitar-title {
-  margin: 0;
-  font-size: 1.5rem;
-}
-
-.guitar-description {
-  margin: 1rem 0;
 }
 
 .add-to-cart {
@@ -68,12 +58,8 @@ defineEmits(['add-to-cart'])
 
 @media (max-width: 600px) {
   .guitar-card {
-    grid-template-columns: 56px minmax(0, 1fr);
+    grid-template-columns: 56px 1fr;
     column-gap: 0.75rem;
-  }
-
-  .guitar-title {
-    font-size: 1.25rem;
   }
 }
 </style>

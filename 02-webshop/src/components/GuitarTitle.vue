@@ -1,17 +1,16 @@
 <script setup>
 defineProps({
-    title: {
-        type: String,
-        required: true
-    }
+  title: String,
 })
 </script>
 
 <template>
-    <h2>{{ title }}</h2>
+  <h2 class="title">{{ title }}</h2>
 </template>
 
-
 <style scoped>
+.title {
+  margin: 0;
+  font-size: 1.5rem;
+}
 </style>
-

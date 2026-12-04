@@ -2,10 +2,7 @@
 import { formatPrice } from '../utils/formatPrice.js'
 
 defineProps({
-  price: {
-    type: Number,
-    required: true,
-  },
+  price: Number,
 })
 </script>
 

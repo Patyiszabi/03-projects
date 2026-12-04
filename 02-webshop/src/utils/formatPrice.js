@@ -1,8 +1,3 @@
-const euroFormatter = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'EUR',
-})
-
 export function formatPrice(value) {
-  return euroFormatter.format(value)
+  return value.toLocaleString('en-US', { style: 'currency', currency: 'EUR' })
 }

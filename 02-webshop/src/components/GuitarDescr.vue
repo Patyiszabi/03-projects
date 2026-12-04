@@ -1,17 +1,15 @@
 <script setup>
 defineProps({
-    description: {
-        type: String,
-        required: true
-    }
+  description: String,
 })
 </script>
 
 <template>
-    <p>{{ description }}</p>
+  <p class="description">{{ description }}</p>
 </template>
 
-
 <style scoped>
+.description {
+  margin: 1rem 0;
+}
 </style>
-
